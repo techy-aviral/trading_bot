@@ -1,6 +1,6 @@
 # Binance Futures Testnet Trading Bot
 
-A Python-based command line trading bot for Binance USDT-M Futures Testnet that supports Market and Limit orders with structured logging, input validation, and error handling.
+A Python-based trading bot for Binance USDT-M Futures Testnet that supports Market and Limit orders through an interactive Streamlit web interface with structured logging, input validation, and error handling.
 
 ---
 
@@ -8,7 +8,7 @@ A Python-based command line trading bot for Binance USDT-M Futures Testnet that 
 
 * Place **MARKET** and **LIMIT** orders
 * Supports both **BUY** and **SELL** sides
-* Command line interface using `argparse`
+* Interactive web interface using Streamlit
 * Input validation before API requests
 * Structured project architecture
 * API request and response logging
@@ -54,7 +54,7 @@ trading_bot/
 ├── logs/
 │   └── trading_bot.log
 │
-├── cli.py
+├── app.py
 ├── requirements.txt
 ├── README.md
 ├── .env
@@ -69,9 +69,9 @@ trading_bot/
 * Binance Futures Testnet account
 * Binance Futures Testnet API credentials
 
-Create a testnet account and generate API credentials from:
+Create a Binance Futures Testnet account and generate API credentials from:
 
-[Binance Futures Testnet](https://testnet.binancefuture.com)
+https://testnet.binancefuture.com
 
 ---
 
@@ -110,7 +110,7 @@ pip install -r requirements.txt
 
 ## Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root directory.
 
 Example:
 
@@ -129,75 +129,106 @@ The application uses the Binance Futures Testnet endpoint:
 https://testnet.binancefuture.com
 ```
 
-All orders are placed on the testnet environment only.
+All orders are executed on the Binance Futures Testnet environment only.
 
 No real funds are involved.
 
 ---
 
-## Running the Application
+## Requirements
 
-General command format:
-
-```bash
-python cli.py --symbol SYMBOL --side SIDE --type ORDER_TYPE --quantity QUANTITY [--price PRICE]
-```
-
----
-
-## Examples
-
-### MARKET BUY Order
-
-```bash
-python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
-```
-
-Example output:
+Dependencies used in this project:
 
 ```text
-========== ORDER REQUEST ==========
-Symbol   : BTCUSDT
-Side     : BUY
-Type     : MARKET
-Quantity : 0.001
-===================================
+python-binance
+python-dotenv
+streamlit
+```
 
-========== ORDER RESPONSE ==========
-Order ID     : 123456789
-Status       : FILLED
-Executed Qty : 0.001
+Install them using:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Running the Application
+
+Start the Streamlit application using:
+
+```bash
+streamlit run app.py
+```
+
+Streamlit will automatically start a local server and open the application in your default browser.
+
+If it does not open automatically, you can access it using the local URL shown in the terminal output, typically:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## Using the Application
+
+Fill in the following fields in the user interface:
+
+* Trading Symbol
+* Order Side (`BUY` or `SELL`)
+* Order Type (`MARKET` or `LIMIT`)
+* Quantity
+* Price (required only for LIMIT orders)
+
+Click the **Place Order** button to submit the order.
+
+---
+
+## Example MARKET Order
+
+### Input
+
+```text
+Symbol: BTCUSDT
+Side: BUY
+Order Type: MARKET
+Quantity: 0.001
+```
+
+### Example Response
+
+```text
+Order ID: 123456789
+Status: FILLED
+Executed Quantity: 0.001
 Average Price: 108450.25
-====================================
-
-Order placed successfully.
 ```
 
 ---
 
-### MARKET SELL Order
+## Example LIMIT Order
 
-```bash
-python cli.py --symbol BTCUSDT --side SELL --type MARKET --quantity 0.001
+### Input
+
+```text
+Symbol: BTCUSDT
+Side: SELL
+Order Type: LIMIT
+Quantity: 0.001
+Price: 130000
 ```
 
----
+### Example Response
 
-### LIMIT BUY Order
-
-```bash
-python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001 --price 100000
+```text
+Order ID: 123456790
+Status: NEW
+Executed Quantity: 0
+Average Price: 0
 ```
 
-This order remains open until the market reaches the specified price.
-
----
-
-### LIMIT SELL Order
-
-```bash
-python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 130000
-```
+The order remains active until the market reaches the specified price or the order is cancelled.
 
 ---
 
@@ -214,17 +245,7 @@ Validation includes:
 * LIMIT orders require a price
 * Price must be greater than zero
 
-Example invalid command:
-
-```bash
-python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001
-```
-
-Output:
-
-```text
-Validation Error: Price is required for LIMIT orders.
-```
+Validation errors are displayed directly in the user interface.
 
 ---
 
@@ -268,7 +289,7 @@ Example log entry:
 
 The application handles:
 
-* Invalid CLI input
+* Invalid user input
 * Missing required parameters
 * Binance API exceptions
 * Invalid symbols
@@ -276,26 +297,7 @@ The application handles:
 * Authentication errors
 * Network connectivity issues
 
-Errors are displayed to the user and recorded in the log file.
-
----
-
-## Requirements
-
-Dependencies are listed in `requirements.txt`.
-
-Example:
-
-```text
-python-binance
-python-dotenv
-```
-
-Install using:
-
-```bash
-pip install -r requirements.txt
-```
+Errors are displayed in the Streamlit interface and recorded in the log file.
 
 ---
 
@@ -318,3 +320,6 @@ pip install -r requirements.txt
 * The application assumes valid API credentials are provided in the `.env` file.
 * LIMIT orders use `GTC` (Good Till Cancelled) as the default `timeInForce` value.
 * The application is intended for educational and evaluation purposes only.
+
+---
+---

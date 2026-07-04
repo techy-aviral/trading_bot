@@ -6,6 +6,11 @@ client = get_client()
 
 def place_market_order(symbol, side, quantity):
     try:
+        logger.info(
+            f"Sending MARKET order: "
+            f"symbol={symbol}, side={side}, quantity={quantity}"
+        )
+
         response = client.futures_create_order(
             symbol=symbol,
             side=side,
@@ -24,6 +29,11 @@ def place_market_order(symbol, side, quantity):
 
 def place_limit_order(symbol, side, quantity, price):
     try:
+        logger.info(
+            f"Sending LIMIT order: "
+            f"symbol={symbol}, side={side} quantity={quantity}, @ price={price}"
+        )
+
         response = client.futures_create_order(
             symbol=symbol,
             side=side,
@@ -33,7 +43,7 @@ def place_limit_order(symbol, side, quantity, price):
             timeInForce="GTC"
         )
 
-        logger.info(response)
+        logger.info(f"Order Response: {response}")
 
         return response
 
